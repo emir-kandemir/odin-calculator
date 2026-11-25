@@ -29,11 +29,8 @@ const operate = function (firstNumber, secondNumber, operator) {
 
 const calcScreen = document.getElementById('calc-screen');
 const buttons = document.querySelectorAll('button');
-const buttonText = buttons.forEach((button) => {
+buttons.forEach((button) => {
   button.addEventListener('click', () => {
-    console.log(button.textContent);
-    return button.textContent;
+    calcScreen.textContent += button.textContent;
   });
 });
-
-calcScreen.textContent = 123;
