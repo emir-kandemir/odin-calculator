@@ -29,6 +29,7 @@ const operate = function (firstNumber, secondNumber, operator) {
 
 const calcScreen = document.getElementById('calc-screen');
 const buttons = document.querySelectorAll('button');
+const clearButton = document.getElementById('clear');
 buttons.forEach((button) => {
   button.addEventListener('click', () => {
     calcScreen.textContent += button.textContent;
