@@ -14,6 +14,8 @@ const divide = function (firstNumber, secondNumber) {
   return firstNumber / secondNumber;
 };
 
+let calcFirstNumber, calcOperator, calcSecondNumber;
+
 const operate = function (firstNumber, secondNumber, operator) {
   switch (operator) {
     case '+':
