@@ -14,7 +14,9 @@ const divide = function (firstNumber, secondNumber) {
   return firstNumber / secondNumber;
 };
 
-let calcFirstNumber, calcOperator, calcSecondNumber;
+let calcFirstNumber, calcOperator, calcSecondNumber, isEqual;
+
+isEqual = false;
 
 const operate = function (firstNumber, secondNumber, operator) {
   switch (operator) {
@@ -30,10 +32,53 @@ const operate = function (firstNumber, secondNumber, operator) {
 };
 
 const calcScreen = document.getElementById('calc-screen');
-const buttons = document.querySelectorAll('button');
+const numberButtons = document.querySelectorAll('#numbers');
+const operatorButtons = document.querySelectorAll('#operators');
+const equalOperator = document.getElementById('equal-sign');
 const clearButton = document.getElementById('clear');
-buttons.forEach((button) => {
+
+numberButtons.forEach((button) => {
   button.addEventListener('click', () => {
-    calcScreen.textContent += button.textContent;
+    if (calcOperator) {
+      calcScreen.textContent += button.textContent;
+      calcSecondNumber = calcScreen.textContent;
+      console.log(calcSecondNumber);
+    } else {
+      calcScreen.textContent += button.textContent;
+      calcFirstNumber = calcScreen.textContent;
+      console.log(calcFirstNumber);
+    }
   });
+});
+
+operatorButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    calcOperator = button.textContent;
+    console.log(calcOperator);
+    if (
+      calcOperator === '+' ||
+      calcOperator === '-' ||
+      calcOperator === '/' ||
+      calcOperator === '*'
+    ) {
+      calcScreen.textContent = '';
+    }
+  });
+});
+
+clearButton.addEventListener('click', () => {
+  calcScreen.textContent = '';
+  calcFirstNumber = '';
+  calcOperator = '';
+  calcSecondNumber = '';
+  isEqual = false;
+});
+
+equalOperator.addEventListener('click', () => {
+  isEqual = true;
+  calcScreen.textContent = operate(
+    +calcFirstNumber,
+    +calcSecondNumber,
+    calcOperator,
+  );
 });
