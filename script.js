@@ -33,8 +33,8 @@ const operate = function (firstNumber, secondNumber, operator) {
 };
 
 const calcScreen = document.getElementById('calc-screen');
-const numberButtons = document.querySelectorAll('#numbers');
-const operatorButtons = document.querySelectorAll('#operators');
+const numberButtons = document.querySelectorAll('.numbers');
+const operatorButtons = document.querySelectorAll('.operators');
 const equalOperator = document.getElementById('equal-sign');
 const clearButton = document.getElementById('clear');
 
