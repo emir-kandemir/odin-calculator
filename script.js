@@ -45,7 +45,6 @@ const resetCalculator = function () {
   calcSecondNumber = '';
   isEqualUsed = false;
   isOperatorUsed = false;
-  console.log({ calcFirstNumber, calcSecondNumber, calcOperator, isEqualUsed });
 };
 
 const calculate = function () {
@@ -55,7 +54,6 @@ const calculate = function () {
     isEqualUsed = true;
     return false;
   } else {
-    console.log(isEqualUsed);
     const result = operate(+calcFirstNumber, +calcSecondNumber, calcOperator);
     calcScreen.textContent = Number(result.toFixed(4));
     return true;
@@ -109,6 +107,5 @@ equalOperator.addEventListener('click', () => {
   if (calcFirstNumber && calcOperator && calcSecondNumber) {
     calculate();
     isEqualUsed = true;
-    console.log(isEqualUsed);
   }
 });
