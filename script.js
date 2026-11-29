@@ -14,9 +14,9 @@ const divide = function (firstNumber, secondNumber) {
   return firstNumber / secondNumber;
 };
 
-let calcFirstNumber, calcOperator, calcSecondNumber, result, isEqual;
+let calcFirstNumber, calcOperator, calcSecondNumber, result, isEqualUsed;
 
-isEqual = false;
+isEqualUsed = false;
 
 const operate = function (firstNumber, secondNumber, operator) {
   switch (operator) {
@@ -71,11 +71,13 @@ clearButton.addEventListener('click', () => {
   calcFirstNumber = '';
   calcOperator = '';
   calcSecondNumber = '';
-  isEqual = false;
+  isEqualUsed = false;
+  console.log(isEqualUsed);
 });
 
 equalOperator.addEventListener('click', () => {
-  isEqual = true;
+  isEqualUsed = true;
+  console.log(isEqualUsed);
   calcScreen.textContent = operate(
     +calcFirstNumber,
     +calcSecondNumber,
