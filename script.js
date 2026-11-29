@@ -37,6 +37,7 @@ const numberButtons = document.querySelectorAll('.numbers');
 const operatorButtons = document.querySelectorAll('.operators');
 const equalOperator = document.getElementById('equal-sign');
 const clearButton = document.getElementById('clear');
+const operationScreen = document.getElementById('operation-screen');
 
 const resetCalculator = function () {
   calcScreen.textContent = '';
@@ -45,6 +46,7 @@ const resetCalculator = function () {
   calcSecondNumber = '';
   isEqualUsed = false;
   isOperatorUsed = false;
+  operationScreen.textContent = '';
 };
 
 const calculate = function () {
@@ -98,6 +100,7 @@ operatorButtons.forEach((button) => {
     }
     calcOperator = button.textContent;
     isOperatorUsed = true;
+    operationScreen.textContent = `${calcFirstNumber} ${calcOperator}`;
   });
 });
 
@@ -105,7 +108,9 @@ clearButton.addEventListener('click', resetCalculator);
 
 equalOperator.addEventListener('click', () => {
   if (calcFirstNumber && calcOperator && calcSecondNumber) {
-    calculate();
+    if (calculate()) {
+      operationScreen.textContent = `${calcFirstNumber} ${calcOperator} ${calcSecondNumber} =`;
+    }
     isEqualUsed = true;
   }
 });
