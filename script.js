@@ -14,7 +14,7 @@ const divide = function (firstNumber, secondNumber) {
   return firstNumber / secondNumber;
 };
 
-let calcFirstNumber, calcOperator, calcSecondNumber, isEqual;
+let calcFirstNumber, calcOperator, calcSecondNumber, result, isEqual;
 
 isEqual = false;
 
@@ -81,4 +81,6 @@ equalOperator.addEventListener('click', () => {
     +calcSecondNumber,
     calcOperator,
   );
+  result = calcScreen.textContent;
+  console.log(result);
 });
